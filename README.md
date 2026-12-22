@@ -31,9 +31,7 @@ Users are responsible for ensuring that their use of any assessment instrument c
 
 This repository includes an original digital implementation of the Baron-Cohen Face Test for research purposes. The software implementation is original; however, the assessment instrument itself, including its conceptual design and any protected materials, belongs to its original authors.
 
-Spanish validation and documentation:
-
-Caballero Martínez L, et al. **Baron-Cohen Face Test (Spanish version).** CIBERSAM Instrument Repository. https://bi.cibersam.es/busqueda-de-instrumentos/ficha?Id=488
+Spanish validation and documentation: Caballero Martínez L, et al. **Baron-Cohen Face Test (Spanish version).** CIBERSAM Instrument Repository. https://bi.cibersam.es/busqueda-de-instrumentos/ficha?Id=488
 
 Please cite both the original publication of the instrument and the Spanish validation when appropriate.
 
@@ -46,6 +44,12 @@ Please cite the relevant methodological publications describing the original PRL
 ### Fish Task
 
 This repository includes an original implementation of the Fish Task inspired by the classical Beads Task literature. The implementation, graphical interface, stimulus presentation, task flow and configurable parameters were developed specifically for this project.
+
+### Corsi Block Tapping Task
+
+This repository includes an original implementation of the Corsi Block Tapping Task inspired by Kessel procedure description. The implementation, graphical interface, stimulus presentation, task flow and configurable parameters were developed specifically for this project.
+
+Please cite the original Beads Task / Fish Task methodological publication when using this implementation.
 
 Please cite the original Beads Task / Fish Task methodological publication when using this implementation.
 
