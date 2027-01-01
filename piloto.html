@@ -1,9 +1,25 @@
 <!DOCTYPE html>
 <!--
 ================================================================================
-  TAREA DE APRENDIZAJE REVERSO PROBABILÍSTICO (PRLT)  ·  versión PRLT_fixedseq_2.0
+  TAREA DE APRENDIZAJE REVERSO PROBABILÍSTICO (PRLT)  ·  versión PRLT_fixedseq_2.1
   Aplicación autocontenida en un único archivo (sin dependencias externas).
 ================================================================================
+
+  CAMBIOS DE LA 2.1 (01-01-2027) — CAMBIA LA SECUENCIA; el resto es igual
+  · Motivo: la secuencia 2.0 premiaba la búsqueda de patrones (++-, +++-): el
+    engaño solía llegar tras rachas parecidas. La 2.1 añade ruido con más
+    engaños dobles y deja un tramo limpio en la adquisición (ensayos 20-25)
+    para facilitar que llegue a producirse.
+  · La opción desfavorable sigue siendo el espejo de la favorable.
+  · SECUENCIA ANTERIOR (versiones 2.0 y 2.0.1), solo para corregir sesiones
+    hechas con ellas. NO se usa en este archivo:
+          adq 110110111001111100111011010111 0101101111
+          rev 110101101110011111011011110011 1010110111
+
+  CAMBIOS DE LA 2.0.1 (31-12-2026) — no cambian secuencia, tiempos ni práctica
+  · Pregunta final: "¿En qué porcentaje de las tiradas crees que has elegido
+    la opción que te convenía en cada momento?".
+  · En las omisiones, rt_ms se exporta como NA (antes, 4000).
 
   CAMBIOS RESPECTO A 1.0
   · Estímulos: dos máquinas de adivino de dibujo (antes, genios A/B),
@@ -40,34 +56,30 @@
   · Esquema de refuerzo ......... SECUENCIA FIJA, idéntica para todos los
                                    participantes. 1 = veraz, 0 = engañoso.
 
-        adq  t1-40 : 110110111001111100111011010111 0101101111
-        rev t41-80 : 110101101110011111011011110011 1010110111
+        adq  t1-40 : 110111011010011010011111101111 0100111111
+        rev t41-80 : 110111111001110100111001011111 0111001111
                      |---- núcleo (versión 60) -----| |extra 80|
 
         Versión 60 = núcleo de cada fase (t1-30 y t41-70 de la de 80),
         con la reversión en el ensayo 31.
 
         Engañosos (numeración de la versión 80):
-          adq: 3, 6, 10-11, 17-18, 22, 25, 27 | 31, 33, 36
-          rev: 43, 45, 48, 52-53, 59, 62, 67-68 | 72, 74, 77
+          adq: 3, 7, 10, 12-13, 16, 18-19, 26 | 31, 33-34
+          rev: 43, 50-51, 55, 57-58, 62-63, 65 | 71, 75-76
 
-  Si elige A:  ++-++-+++--+++++--+++-++-+-+++-+-++-++++ | --+-+--+---++-----+--+----++---+-+--+---
-  Si elige B:  --+--+---++-----++---+--+-+---+-+--+---- | ++-+-++-+++--+++++-++-++++--+++-+-++-+++
+  Si elige A:  ++-+++-++-+--++-+--++++++-++++-+--++++++ | --+------++---+-++---++-+-----+---++----
+  Si elige B:  --+---+--+-++--+-++------+----+-++------ | ++-++++++--+++-+--+++--+-+++++-+++--++++
 
                                    Propiedades (en ambas longitudes): 70:30
-                                   exacto por fase; 2 pares de engaños seguidos
-                                   por fase en el núcleo, ninguno en los 7
-                                   primeros ensayos de una fase; máx. 2 engaños
-                                   en cualquier ventana de 5 ensayos; 1-2 por
-                                   bloque de 5 y 3 por bloque de 10; máx. 5
-                                   veraces seguidos; dos primeros y dos últimos
-                                   ensayos de cada fase veraces; sin intervalos
-                                   iguales consecutivos entre engaños;
-                                   autocorrelación |r| <= 0,3 (desfases 1-5);
-                                   fases descorrelacionadas. Seleccionada entre
-                                   miles de candidatas minimizando la desviación
-                                   del % de premio realmente vivido en cada
-                                   opción respecto a 70/30 en agentes simulados.
+                                   exacto por fase; engaños dobles: 2 en la
+                                   adquisición y 3 en la reversión (3 y 4 con los
+                                   ensayos extra), nunca triples ni antes del
+                                   ensayo 10 de la fase; máx. 3 engaños en
+                                   cualquier ventana de 5 ensayos; máx. 6 veraces
+                                   seguidos; dos primeros y dos últimos ensayos
+                                   de cada fase veraces; autocorrelación
+                                   |r| <= 0,25 (desfases 1-5); fases
+                                   descorrelacionadas.
                                    El ensayo 1 fija como buena la primera opción
                                    elegida (feedback positivo forzado, convención
                                    de den Ouden et al. 2013).
@@ -75,8 +87,9 @@
   · Tiempo de estímulo .......... hasta la respuesta o hasta agotar el tiempo
                                    máximo (lo que ocurra antes).
   · Tiempo máx. de respuesta .... 4 s. Superarlo cuenta como omisión (el ensayo se
-                                   registra con omission=1 y no entra en la
-                                   verosimilitud de los modelos).
+                                   registra con omission=1, sin elección, feedback
+                                   ni TR (NA), y no entra en la verosimilitud de
+                                   los modelos).
   · Duración del feedback ....... 1000 ms.
   · Posición de los estímulos ... fija (A izquierda, B derecha).
   · Criterio de aprendizaje ..... 8 aciertos en una ventana deslizante de 10.
@@ -351,7 +364,7 @@ Source code licensed under the MIT License.
 
     <!-- Resultados (se rellena al finalizar) -->
     <div id="subjective-accuracy">
-      <p id="subjacc-question">¿En qué porcentaje de las tiradas crees que has usado la máquina más favorable en cada momento?</p>
+      <p id="subjacc-question">¿En qué porcentaje de las tiradas crees que has elegido la opción que te convenía en cada momento?</p>
       <div class="subjacc-value"><span id="subjacc-display">50</span><span class="subjacc-of"> %</span></div>
       <input type="range" id="subjacc-slider" min="0" max="100" step="10" value="50" list="subjacc-ticks" />
       <datalist id="subjacc-ticks">
@@ -520,7 +533,7 @@ const REWARD_EUR       = 0.10;                       // ±0,10 € por ensayo
 const CRIT_WINDOW      = 10;                         // ventana para el criterio de aprendizaje
 const CRIT_THRESHOLD   = 8;                          // aciertos/ventana para alcanzar el criterio
 const SEL_ANIM_MS      = 200;                        // duración de la animación de selección
-const TASK_VERSION     = 'PRLT_fixedseq_2.0';
+const TASK_VERSION     = 'PRLT_fixedseq_2.1';
 
 /* TIEMPOS FIJOS (no ajustables: forman parte del diseño preregistrado) */
 const FIX_MIN_MS   = 100, FIX_MAX_MS = 500;  // ITI: cruz de fijación, jitter corto 100-500 ms
@@ -528,7 +541,7 @@ const FEEDBACK_MS  = 1000;                   // duración del feedback
 const DEADLINE_MS  = 4000;                   // tiempo máximo de respuesta; omisión al superarlo
 
 /* ================================================================
-   2. SECUENCIA FIJA DE REFUERZO (esquema preregistrado, versión 2.0)
+   2. SECUENCIA FIJA DE REFUERZO (versión 2.1)
    ----------------------------------------------------------------
    IDÉNTICA PARA TODOS LOS PARTICIPANTES. No hay semilla ni generación
    aleatoria: el esquema es una constante del diseño.
@@ -546,18 +559,22 @@ const DEADLINE_MS  = 4000;                   // tiempo máximo de respuesta; omi
    cada fase, lo que permite comparar en participantes reales si recortar
    esos ensayos cambia los parámetros.
 
-   PROPIEDADES (ambas longitudes): 70:30 exacto por fase; 2 pares de
-   engaños seguidos por fase en el núcleo, ninguno en los 7 primeros
-   ensayos de una fase; máx. 2 engaños en cualquier ventana de 5 ensayos;
-   máx. 5 veraces seguidos; dos primeros y dos últimos ensayos de cada fase
-   veraces; sin intervalos iguales consecutivos entre engaños;
-   autocorrelación |r| <= 0,3; fases descorrelacionadas.
+   PROPIEDADES (ambas longitudes): 70:30 exacto por fase; engaños dobles:
+   2 en la adquisición y 3 en la reversión (3 y 4 con los ensayos extra),
+   nunca triples ni antes del ensayo 10 de la fase; máx. 3 engaños en
+   cualquier ventana de 5; máx. 6 veraces seguidos; dos primeros y dos
+   últimos ensayos de cada fase veraces; fases descorrelacionadas.
+
+   SECUENCIA ANTERIOR (2.0 y 2.0.1; solo referencia, no se usa aquí):
+          adq 110110111001111100111011010111 0101101111
+          rev 110101101110011111011011110011 1010110111
+
    Si se replica en otra versión, debe copiarse literalmente.
    ================================================================ */
-const SCHEDULE_CORE_LEARN  = [1,1,0,1,1,0,1,1,1,0, 0,1,1,1,1,1,0,0,1,1, 1,0,1,1,0,1,0,1,1,1];
-const SCHEDULE_EXTRA_LEARN = [0,1,0,1,1,0,1,1,1,1];
-const SCHEDULE_CORE_REV    = [1,1,0,1,0,1,1,0,1,1, 1,0,0,1,1,1,1,1,0,1, 1,0,1,1,1,1,0,0,1,1];
-const SCHEDULE_EXTRA_REV   = [1,0,1,0,1,1,0,1,1,1];
+const SCHEDULE_CORE_LEARN  = [1,1,0,1,1,1,0,1,1,0, 1,0,0,1,1,0,1,0,0,1, 1,1,1,1,1,0,1,1,1,1];
+const SCHEDULE_EXTRA_LEARN = [0,1,0,0,1,1,1,1,1,1];
+const SCHEDULE_CORE_REV    = [1,1,0,1,1,1,1,1,1,0, 0,1,1,1,0,1,0,0,1,1, 1,0,0,1,0,1,1,1,1,1];
+const SCHEDULE_EXTRA_REV   = [0,1,1,1,0,0,1,1,1,1];
 
 const SCHEDULES = {
   80: SCHEDULE_CORE_LEARN.concat(SCHEDULE_EXTRA_LEARN, SCHEDULE_CORE_REV, SCHEDULE_EXTRA_REV),
@@ -674,7 +691,7 @@ function startTask(){
   setTaskLength(parseInt(document.getElementById('nTrialsSelect').value, 10));
   sessionMeta = {
     participant_id: pid,
-    schedule: 'fixed_v2_' + N_TRIALS,   // esquema de refuerzo fijo (ver sección 2)
+    schedule: 'fixed_v2.1_' + N_TRIALS,   // esquema de refuerzo fijo (ver sección 2)
     task_version: TASK_VERSION,
     datetime_iso: new Date().toISOString(),
     tz_offset_min: new Date().getTimezoneOffset(),
@@ -783,7 +800,7 @@ function onOmission(){
   if (responseBlocked) return;
   responseBlocked = true;
   clearTimeout(deadlineTimer);
-  if (mode === 'task') logTrial({ choice: null, feedbackReward: null, rt: DEADLINE_MS, omission: true, forcedFirst: false });
+  if (mode === 'task') logTrial({ choice: null, feedbackReward: null, rt: null, omission: true, forcedFirst: false });
   showOmissionFeedback();
   setTimeout(afterFeedback, FEEDBACK_MS);
 }
@@ -1025,7 +1042,11 @@ let controlDetect = null;   // se conserva solo para el esquema del CSV (siempre
    · actual_is_correct (0/1): corrección OBJETIVA de la elección
        (choice === opción buena). Es la "verdad", nunca engañosa.
        -> se usa para el análisis conductual (precisión, perseveración...).
-   · misleading (0/1): 1 si feedbackReward no coincide con actual_is_correct.
+   · misleading (0/1): 1 = ENGAÑOSO, 0 = VERAZ. Vale 1 si feedbackReward no
+       coincide con actual_is_correct.
+       ATENCIÓN: es el complementario de la secuencia (sección 2), que marca
+       1 = VERAZ:  misleading = 1 - REINFORCEMENT_SCHEDULE[ensayo - 1].
+       Única excepción: la primera respuesta válida, siempre premio y veraz.
    ================================================================ */
 function logTrial(o){
   const n = trials.length + 1;
@@ -1036,7 +1057,7 @@ function logTrial(o){
   if (o.omission){
     trials.push({
       trial: n, choice: null, correctStimulus, feedbackReward: null,
-      actual_is_correct: null, misleading: null, rt_ms: o.rt, omission: 1,
+      actual_is_correct: null, misleading: null, rt_ms: null, omission: 1,   // sin respuesta no hay TR -> NA
       phase, block, is_reversal_trial: revFlag,
       is_perseverative: 0, is_regressive: 0, is_forced_first: 0
     });
@@ -1292,8 +1313,8 @@ function trialValues(t){
     outcome:     t.omission ? 'NA' : (t.feedbackReward ? 1 : -1),      // +1=recompensa, -1=castigo
     outcome01:   t.omission ? 'NA' : (t.feedbackReward ? 1 : 0),       // 1=recompensa, 0=castigo
     correct_stim: t.correctStimulus == null ? 'NA' : (t.correctStimulus === 'A' ? 0 : 1),
-    misleading:  t.omission ? 'NA' : t.misleading,
-    rt_ms:       t.rt_ms == null ? 'NA' : Math.round(t.rt_ms)
+    misleading:  t.omission ? 'NA' : t.misleading,                     // 1=ENGAÑOSO, 0=veraz (al revés que la secuencia)
+    rt_ms:       (t.omission || t.rt_ms == null) ? 'NA' : Math.round(t.rt_ms)
   };
 }
 
@@ -1416,7 +1437,7 @@ function downloadAuditCsv(pid, m){
         feedbackReward: omission ? null : fbReward,
         actual_is_correct: omission ? null : aic,
         misleading: omission ? null : (int(o['misleading']) || 0),
-        rt_ms: flt(o['rt_ms']),
+        rt_ms: omission ? null : flt(o['rt_ms']),
         omission,
         phase: int(o['phase']) || 0,
         block: int(o['block']) || 0,
@@ -1461,7 +1482,9 @@ function downloadAuditCsv(pid, m){
   </script>
 <script>
 /* piloto.js — modo piloto anónimo de la PRLT (SNOP).
-   Va incrustado al final de PRLT_piloto.html, que es una copia de PRLT 2.0.html.
+   Va incrustado al final de piloto.html, que es una copia de PRLT 2.1.html
+   (hasta el 01-01-2027, de la 2.0 / 2.0.1, con la secuencia anterior).
+   La columna task_version indica con cuál se hizo cada sesión.
    No usar con pacientes: envía los datos por internet.
    Al terminar guarda el CSV mínimo:
      - en MindProbe / JATOS, si la página se abre desde allí (no hace falta ID);
