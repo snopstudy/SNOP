@@ -1487,7 +1487,8 @@ function downloadAuditCsv(pid, m){
    (hasta el 02-01-2027, de la 2.0 / 2.0.1, con la secuencia anterior).
    La columna task_version indica con cuál se hizo cada sesión.
    No usar con pacientes: envía los datos por internet.
-   Al terminar guarda el CSV mínimo:
+   Al terminar muestra tres resultados sencillos, calculados aquí mismo; no se
+   añaden al CSV, porque se obtienen de él. Y guarda el CSV mínimo:
      - en MindProbe / JATOS, si la página se abre desde allí (no hace falta ID);
      - en DataPipe -> tu Google Drive, en cualquier otro sitio (GitHub Pages).
    No modifica la secuencia, los tiempos ni el registro de la tarea. */
@@ -1572,6 +1573,46 @@ function downloadAuditCsv(pid, m){
     return false;
   }
 
+  /* ---------- Resultados para el participante ----------
+     Aciertos: tiradas válidas en las que eligió la máquina favorable / válidas.
+     Dinero:   suma de los premios y castigos mostrados.
+     Entropía: entropía condicional de repetir o cambiar de máquina según el
+               resultado anterior, de 0 a 100 (100 = 1 bit).
+                 H = [n_premio·h(repetir|premio) + n_castigo·h(repetir|castigo)] / n
+                 h(p) = -p·log2(p) - (1-p)·log2(1-p)
+               0 = ante lo mismo hace siempre lo mismo; 100 = como al azar.
+               Las omisiones se saltan, como en win-stay y lose-shift. */
+  function simpleResults(tr) {
+    const v = tr.filter(t => t.omission === 0);
+    const n = { win: [0, 0], lose: [0, 0] };                       // [repite, cambia]
+    for (let i = 1; i < v.length; i++) {
+      n[v[i - 1].feedbackReward ? 'win' : 'lose'][v[i].choice === v[i - 1].choice ? 0 : 1]++;
+    }
+    const h = ([a, b]) => [a, b].reduce((s, x) => x ? s - x / (a + b) * Math.log2(x / (a + b)) : s, 0);
+    const nw = n.win[0] + n.win[1], nl = n.lose[0] + n.lose[1];
+    return {
+      accuracy: v.length ? 100 * v.filter(t => t.actual_is_correct).length / v.length : null,
+      cents: v.reduce((s, t) => s + (t.feedbackReward ? 10 : -10), 0),
+      entropy: nw + nl ? 100 * (nw * h(n.win) + nl * h(n.lose)) / (nw + nl) : null
+    };
+  }
+
+  function resultsHtml(r) {
+    const pct = x => x === null ? '–' : String(Math.round(x));
+    const eur = (Math.abs(r.cents) / 100).toFixed(2).replace('.', ',') + ' €';
+    const row = (id, label, value) =>
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--border-light);">' +
+        '<span>' + label + '</span>' +
+        '<span id="' + id + '" style="font-size:1.5rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;">' + value + '</span>' +
+      '</div>';
+    return '<div class="res-block" id="piloto-resultados">' +
+      '<h3>Tus resultados</h3>' +
+      row('pr-aciertos', 'Accuracy', pct(r.accuracy) + ' %') +
+      row('pr-dinero', r.cents < 0 ? 'Habrías perdido' : 'Habrías ganado', eur) +
+      row('pr-entropia', 'Entropía (0 a 100)', pct(r.entropy)) +
+      '</div>';
+  }
+
   /* ---------- Final: agradecimiento en lugar del panel de resultados ---------- */
   window.showResults = async function () {
     const stage = document.getElementById('task-stage');
@@ -1590,6 +1631,7 @@ function downloadAuditCsv(pid, m){
       show('<h3>Guardando…</h3><p>No cierres la página todavía.</p>');
       if (await (inJatos() ? sendJatos(data) : send(filename, data))) {
         show('<h3>¡Gracias!</h3><p>Se ha guardado. Ya puedes cerrar la página.</p>');
+        out.insertAdjacentHTML('beforeend', resultsHtml(simpleResults(trials)));
         return;
       }
       show('<h3>No se ha podido guardar</h3><p>Comprueba la conexión y reinténtalo, o descarga el archivo y envíamelo.</p>' +
