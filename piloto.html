@@ -5,11 +5,12 @@
   Aplicación autocontenida en un único archivo (sin dependencias externas).
 ================================================================================
 
-  CAMBIOS DE LA 2.1 (01-01-2027) — CAMBIA LA SECUENCIA; el resto es igual
-  · Motivo: la secuencia 2.0 premiaba la búsqueda de patrones (++-, +++-): el
-    engaño solía llegar tras rachas parecidas. La 2.1 añade ruido con más
-    engaños dobles y deja un tramo limpio en la adquisición (ensayos 20-25)
-    para facilitar que llegue a producirse.
+  CAMBIOS DE LA 2.1 (02-01-2027) — CAMBIA LA SECUENCIA; el resto es igual
+  · Motivo: la secuencia 2.0 premiaba la búsqueda de patrones (++-, +++-) y la
+    falacia del jugador: el engaño solía llegar tras rachas parecidas. La 2.1
+    añade ruido, pero repartido: en la adquisición alterna tramos tranquilos
+    (ensayos 1-9, 14-19 y 27-30) y con ruido (10-13 y 20-26), para que cueste
+    lo justo y se llegue a la reversión con una preferencia formada.
   · La opción desfavorable sigue siendo el espejo de la favorable.
   · SECUENCIA ANTERIOR (versiones 2.0 y 2.0.1), solo para corregir sesiones
     hechas con ellas. NO se usa en este archivo:
@@ -56,7 +57,7 @@
   · Esquema de refuerzo ......... SECUENCIA FIJA, idéntica para todos los
                                    participantes. 1 = veraz, 0 = engañoso.
 
-        adq  t1-40 : 110111011010011010011111101111 0100111111
+        adq  t1-40 : 110111011001011111100110101111 0100111111
         rev t41-80 : 110111111001110100111001011111 0111001111
                      |---- núcleo (versión 60) -----| |extra 80|
 
@@ -64,11 +65,11 @@
         con la reversión en el ensayo 31.
 
         Engañosos (numeración de la versión 80):
-          adq: 3, 7, 10, 12-13, 16, 18-19, 26 | 31, 33-34
+          adq: 3, 7, 10-11, 13, 20-21, 24, 26 | 31, 33-34
           rev: 43, 50-51, 55, 57-58, 62-63, 65 | 71, 75-76
 
-  Si elige A:  ++-+++-++-+--++-+--++++++-++++-+--++++++ | --+------++---+-++---++-+-----+---++----
-  Si elige B:  --+---+--+-++--+-++------+----+-++------ | ++-++++++--+++-+--+++--+-+++++-+++--++++
+  Si elige A:  ++-+++-++--+-++++++--++-+-++++-+--++++++ | --+------++---+-++---++-+-----+---++----
+  Si elige B:  --+---+--++-+------++--+-+----+-++------ | ++-++++++--+++-+--+++--+-+++++-+++--++++
 
                                    Propiedades (en ambas longitudes): 70:30
                                    exacto por fase; engaños dobles: 2 en la
@@ -571,7 +572,7 @@ const DEADLINE_MS  = 4000;                   // tiempo máximo de respuesta; omi
 
    Si se replica en otra versión, debe copiarse literalmente.
    ================================================================ */
-const SCHEDULE_CORE_LEARN  = [1,1,0,1,1,1,0,1,1,0, 1,0,0,1,1,0,1,0,0,1, 1,1,1,1,1,0,1,1,1,1];
+const SCHEDULE_CORE_LEARN  = [1,1,0,1,1,1,0,1,1,0, 0,1,0,1,1,1,1,1,1,0, 0,1,1,0,1,0,1,1,1,1];
 const SCHEDULE_EXTRA_LEARN = [0,1,0,0,1,1,1,1,1,1];
 const SCHEDULE_CORE_REV    = [1,1,0,1,1,1,1,1,1,0, 0,1,1,1,0,1,0,0,1,1, 1,0,0,1,0,1,1,1,1,1];
 const SCHEDULE_EXTRA_REV   = [0,1,1,1,0,0,1,1,1,1];
@@ -1483,7 +1484,7 @@ function downloadAuditCsv(pid, m){
 <script>
 /* piloto.js — modo piloto anónimo de la PRLT (SNOP).
    Va incrustado al final de piloto.html, que es una copia de PRLT 2.1.html
-   (hasta el 01-01-2027, de la 2.0 / 2.0.1, con la secuencia anterior).
+   (hasta el 02-01-2027, de la 2.0 / 2.0.1, con la secuencia anterior).
    La columna task_version indica con cuál se hizo cada sesión.
    No usar con pacientes: envía los datos por internet.
    Al terminar guarda el CSV mínimo:
